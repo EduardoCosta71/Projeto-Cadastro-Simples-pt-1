@@ -1,0 +1,142 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace EduardoCosta3
+{
+    public partial class Cadastrar : Form
+    {
+        public Cadastrar()
+        {
+            InitializeComponent();
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btn_cadastrar_Click(object sender, EventArgs e)
+
+        {
+            // Conversão dos valores
+            string nome = tbx_nome.Text.Trim();
+            string sexo = rb_masculino.Checked ? "Masculino" : (rb_feminino.Checked ? "feminino" : "");
+            string cargo = cb_cargo.Text.Trim();
+            string salarioTexto = tbx_salario.Text.Trim();
+            DateTime dataNascimento = dtp_nascimento.Value;
+
+
+            // verificaçao do preenchimento do nome
+            if (string.IsNullOrEmpty(nome))
+            {
+                lbl_feedback.ForeColor = Color.Red;
+                lbl_feedback.Text = "O nome não pode estar vazio";
+                return;
+            }
+
+            // Verificacao da idade
+            int idade = DateTime.Today.Year - dataNascimento.Year;
+            if (DateTime.Today < dataNascimento.AddYears(idade))
+            {
+                idade--;
+
+            }
+            if (idade < 18)
+
+            {
+                lbl_feedback.ForeColor = Color.Red;
+                lbl_feedback.Text = "A idade tem quer ser maior de 18 anos.";
+                return;
+
+            }
+
+            //Verificacap do Sexo
+            if (sexo == "")
+            {
+                lbl_feedback.ForeColor = Color.Red;
+                lbl_feedback.Text = "Selecione o sexo!";
+                return;
+            }
+
+            // verificacao do Cargo
+            if (string.IsNullOrEmpty(cargo))
+            {
+                lbl_feedback.ForeColor = Color.Red;
+                lbl_feedback.Text = "O cargo não foi preenchido!";
+                return;
+            }
+
+            // Verificacao do salario
+            if (!double.TryParse(salarioTexto, out double salario) || salario <= 0)
+            {
+                lbl_feedback.ForeColor = Color.Red;
+                lbl_feedback.Text = "O salário deve conter um valor válido maior que zero.";
+                return;
+            }
+
+
+            lbl_feedback.ForeColor = Color.Green;
+            lbl_feedback.Text = "Funcionário cadastrado com sucesso!";
+            return;
+
+
+            tbx_nome.Clear();
+            dtp_nascimento.Value = DateTime.Today;
+            rb_masculino.Checked = false;
+            rb_feminino.Checked = false;
+            cb_cargo.SelectedIndex = -1;
+            tbx_salario.Clear();
+
+        }
+
+        private void cb_cargo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+           switch (cb_cargo.Text)
+            {
+                case "Gerente":
+                    tbx_salario.Text = "7500,00";
+                    break;
+
+                case "Analista":
+                    tbx_salario.Text = "5500,00";
+                    break;
+
+
+                case "Programador":
+                    tbx_salario.Text = "4500,00";
+                    break;
+
+                case "Pedreiro":
+                    tbx_salario.Text = "3000,00";
+                    break;
+
+                case "Professor":
+                    tbx_salario.Text = "2500,00";
+                    break;
+
+            }
+         
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
